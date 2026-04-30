@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лестница змей — лендинг и прототип игры</title>
+  <meta name="description" content="Яркий одностраничный прототип игры «Лестница змей»: правила, доска 10x10 и playable-режим прямо в браузере." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-glow page-glow--left"></div>
+  <div class="page-glow page-glow--right"></div>
+
+  <header class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <span class="eyebrow">Классика в новом ярком виде</span>
+        <h1>Лестница змей</h1>
+        <p class="hero__lead">
+          Бросай кубик, поднимайся по лестницам, избегай змей и дойди до сотой клетки раньше, чем удача передумает.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#play">Играть сейчас</a>
+          <a class="button button--ghost" href="#rules">Правила</a>
+        </div>
+        <ul class="hero__facts">
+          <li>Поле 10×10</li>
+          <li>Одиночный режим</li>
+          <li>Без установки</li>
+        </ul>
+      </div>
+
+      <div class="hero__card">
+        <div class="mini-board">
+          <div class="mini-board__path mini-board__path--ladder"></div>
+          <div class="mini-board__path mini-board__path--snake"></div>
+          <div class="mini-board__token">●</div>
+          <div class="mini-board__cells">
+            <span>01</span><span>02</span><span>03</span><span>04</span>
+            <span>08</span><span>07</span><span>06</span><span>05</span>
+            <span>09</span><span>10</span><span>11</span><span>12</span>
+            <span>16</span><span>15</span><span>14</span><span>13</span>
+          </div>
+        </div>
+        <p class="hero__card-copy">Небольшой кусочек большого поля — и вся драма уже внутри.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section--intro">
+      <div class="container intro">
+        <div>
+          <span class="section__label">Что это за игра</span>
+          <h2>Простая гонка до финиша, которая никогда не бывает совсем простой</h2>
+        </div>
+        <p>
+          «Лестница змей» — это настольная гонка на удачу: игрок движется по клеткам по броску кубика,
+          лестницы помогают сократить путь, а змеи могут внезапно откатить назад. Здесь этот классический цикл
+          превращён в компактный browser prototype и аккуратный лендинг на одной странице.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__label">Правила</span>
+          <h2>Как играть</h2>
+        </div>
+        <div class="rules-grid">
+          <article class="rule-card">
+            <div class="rule-card__icon">🎲</div>
+            <h3>Бросок кубика</h3>
+            <p>Нажми кнопку, чтобы получить число от 1 до 6 и пройти вперёд на столько клеток.</p>
+          </article>
+          <article class="rule-card">
+            <div class="rule-card__icon">🪜</div>
+            <h3>Лестницы</h3>
+            <p>Если фишка попала на основание лестницы, она сразу поднимается выше по полю.</p>
+          </article>
+          <article class="rule-card">
+            <div class="rule-card__icon">🐍</div>
+            <h3>Змеи</h3>
+            <p>Если приземлиться на голову змеи, придётся скатиться вниз к её хвосту.</p>
+          </article>
+          <article class="rule-card">
+            <div class="rule-card__icon">🏁</div>
+            <h3>Победа</h3>
+            <p>Доберись до клетки 100. Если бросок уводит дальше финиша, фишка остаётся на месте.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="play">
+      <div class="container game-layout">
+        <div class="game-panel">
+          <div class="section__head section__head--tight">
+            <span class="section__label">Playable prototype</span>
+            <h2>Сыграй партию прямо здесь</h2>
+          </div>
+
+          <div class="status-card">
+            <div>
+              <span class="status-card__label">Позиция</span>
+              <strong id="positionValue">0</strong>
+            </div>
+            <div>
+              <span class="status-card__label">Последний бросок</span>
+              <strong id="diceValue">—</strong>
+            </div>
+            <div>
+              <span class="status-card__label">Состояние</span>
+              <strong id="stateValue">Ожидание старта</strong>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="button button--primary button--large" id="rollButton">Бросить кубик</button>
+            <button class="button button--ghost" id="resetButton">Новая партия</button>
+          </div>
+
+          <div class="dice-visual" aria-hidden="true">
+            <div class="dice-visual__cube" id="diceCube">🎲</div>
+            <p id="messageBox">Нажми «Бросить кубик», чтобы начать путь от старта к сотой клетке.</p>
+          </div>
+
+          <div class="legend">
+            <span><i class="legend__dot legend__dot--player"></i> Ваша фишка</span>
+            <span><i class="legend__dot legend__dot--ladder"></i> Лестницы</span>
+            <span><i class="legend__dot legend__dot--snake"></i> Змеи</span>
+          </div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-card__top">
+            <h3>Поле 10×10</h3>
+            <p>Старт с клетки 1, финиш на 100.</p>
+          </div>
+          <div class="board-wrapper">
+            <div class="board" id="board" aria-label="Игровое поле 10 на 10"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>Лестница змей — статический лендинг-прототип на HTML, CSS и JavaScript.</p>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
